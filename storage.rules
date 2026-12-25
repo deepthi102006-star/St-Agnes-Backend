@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.role == 'admin';
+    }
+
+    // Deny access to all files by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

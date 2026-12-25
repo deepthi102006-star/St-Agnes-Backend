@@ -1,0 +1,39 @@
+# Private test credentials
+.test-*-password
+.test-*-email
+.env
+.env.*
+
+# Firebase debug logs
+firestore-debug.log
+firebase-debug.log
+ui-debug.log
+
+# Dependencies
+functions/node_modules/
+
+# Generated TypeScript build
+functions/lib/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local emulator data
+.firebase/
+
+# Local environment and secrets
+*.local
+
+# All Node.js dependencies
+**/node_modules/
+
+# Recovery and backup files
+**/*backup*
+
+# Disabled source files
+**/*.disabled
+
+# Firebase service account credentials
+*service-account*.json
+*serviceAccount*.json

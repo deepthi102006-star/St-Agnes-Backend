@@ -1,0 +1,67 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Check authenticated user
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Check admin role using Firebase Authentication custom claims
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.role == 'admin';
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isAdmin()
+                  || (
+                    isSignedIn()
+                    && request.auth.uid == userId
+                  );
+
+      // Only trusted backend functions can modify profiles.
+      allow create, update, delete: if false;
+    }
+
+    // Student records
+    match /students/{studentId} {
+      allow read: if isAdmin()
+                  || (
+                    isSignedIn()
+                    && resource.data.uid == request.auth.uid
+                  );
+
+      // Only trusted backend functions can modify records.
+      allow create, update, delete: if false;
+    }
+
+    // Staff records
+    match /staff/{staffId} {
+      allow read: if isAdmin()
+                  || (
+                    isSignedIn()
+                    && resource.data.uid == request.auth.uid
+                  );
+
+      // Only trusted backend functions can modify records.
+      allow create, update, delete: if false;
+    }
+
+    // Department records
+    match /departments/{departmentId} {
+      allow read: if isAdmin();
+
+      // Only trusted backend functions can modify departments.
+      allow create, update, delete: if false;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
