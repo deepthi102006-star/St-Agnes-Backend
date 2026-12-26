@@ -52,7 +52,7 @@ async function runSecurityTest() {
         password: studentPassword,
         name: `Security Test ${label}`,
         role: "student",
-        departmentId: "BCA",
+        departmentId: "bca",
       });
 
       await httpsCallable(functions, "addStudent")({
@@ -60,7 +60,7 @@ async function runSecurityTest() {
         uid: account.data.uid,
         name: `Security Test ${label}`,
         email,
-        departmentId: "BCA",
+        departmentId: "bca",
         semester: 4,
         section: "A",
         rollNumber: studentId,

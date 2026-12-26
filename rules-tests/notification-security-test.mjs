@@ -44,7 +44,7 @@ async function testStudentNotificationSecurity() {
       password: studentPassword,
       name: "Notification Security Student",
       role: "student",
-      departmentId: "BCA",
+      departmentId: "bca",
     });
 
     console.log("2. Temporary student account created.");
@@ -88,3 +88,4 @@ async function testStudentNotificationSecurity() {
 }
 
 testStudentNotificationSecurity();
+

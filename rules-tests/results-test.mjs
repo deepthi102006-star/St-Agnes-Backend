@@ -59,7 +59,7 @@ async function runResultsTest() {
       password: studentPassword,
       name: "Results Test Student",
       role: "student",
-      departmentId: "BCA",
+      departmentId: "bca",
     });
 
     const uid = accountResult.data.uid;
@@ -77,7 +77,7 @@ async function runResultsTest() {
       uid,
       name: "Results Test Student",
       email,
-      departmentId: "BCA",
+      departmentId: "bca",
       semester: 4,
       section: "A",
       rollNumber: studentId,
@@ -191,3 +191,4 @@ async function runResultsTest() {
 }
 
 runResultsTest();
+

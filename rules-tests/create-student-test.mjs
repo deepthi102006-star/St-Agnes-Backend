@@ -27,8 +27,9 @@ const result = await createAccount({
   password: process.env.TEST_STUDENT_PASSWORD,
   name: "Test Student",
   role: "student",
-  departmentId: "BCA",
+  departmentId: "bca",
 });
 
 console.log("Student account creation:", result.data);
 console.log("Student UID:", result.data.uid);
+

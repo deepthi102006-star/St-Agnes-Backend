@@ -27,7 +27,8 @@ const result = await createAccount({
   password: "OtherStudentTest123!",
   name: "Other Test Student",
   role: "student",
-  departmentId: "BCA",
+  departmentId: "bca",
 });
 
 console.log("Second student account:", result.data);
+

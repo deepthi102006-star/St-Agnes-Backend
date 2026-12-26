@@ -38,14 +38,14 @@ async function testDepartmentStatus() {
     );
 
     const deactivateResult = await setDepartmentStatus({
-      departmentId: "BCA",
+      departmentId: "bca",
       isActive: false,
     });
 
     console.log("Deactivation result:", deactivateResult.data);
 
     const activateResult = await setDepartmentStatus({
-      departmentId: "BCA",
+      departmentId: "bca",
       isActive: true,
     });
 

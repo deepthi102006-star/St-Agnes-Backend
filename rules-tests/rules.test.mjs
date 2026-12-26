@@ -9,6 +9,7 @@ import {
   doc,
   getDoc,
   setDoc,
+  updateDoc,
 } from "firebase/firestore";
 
 const projectId = "agnes-mentor-mentee-portal";
@@ -95,7 +96,33 @@ try {
   );
   console.log("PASSED");
 
-  console.log("All six security tests passed!");
+  console.log("Test 7: Student cannot update own name");
+  await assertFails(
+    updateDoc(doc(studentDb, "users/studentA"), {
+      name: "Changed Name",
+    })
+  );
+  console.log("PASSED");
+
+  console.log("Test 8: Student cannot change own role to admin");
+  await assertFails(
+    updateDoc(doc(studentDb, "users/studentA"), {
+      role: "admin",
+    })
+  );
+  console.log("PASSED");
+
+  console.log("Test 9: Admin cannot directly update user profiles");
+  await assertFails(
+    updateDoc(doc(adminDb, "users/studentA"), {
+      name: "Admin Changed Name",
+    })
+  );
+  console.log("PASSED");
+
+  console.log("All nine security tests passed!");
 } finally {
   await testEnv.cleanup();
 }
+
+

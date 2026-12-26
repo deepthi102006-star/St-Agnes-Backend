@@ -24,13 +24,14 @@ const addStudent = httpsCallable(functions, "addStudent");
 
 const result = await addStudent({
   studentId: "BCA-TEST-002",
-  uid: "uaAxdQp0aTD6bX7XG5HlAjS74EmF",
+  uid: "I2kERHItyHNbtsWWqbU7yuuxU5kX",
   name: "Other Test Student",
   email: "student.other@example.com",
-  departmentId: "BCA",
+  departmentId: "bca",
   semester: 4,
   section: "A",
   rollNumber: "TEST002",
 });
 
 console.log("Second student profile:", result.data);
+
